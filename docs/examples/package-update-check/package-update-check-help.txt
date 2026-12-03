@@ -1,0 +1,15 @@
+$ ./bash/admin/package-update-check.sh --help
+Usage: package-update-check.sh [-h|--help]
+
+Refreshes the package index, lists available system package updates, and marks
+security updates when the package manager can identify them. It does not install
+or upgrade packages.
+
+Supported package managers: apt, dnf, yum, and apk.
+Run with the privileges required by your package manager (usually root).
+
+Examples:
+  ./bash/admin/package-update-check.sh
+  sudo ./bash/admin/package-update-check.sh
+$ echo $?
+0

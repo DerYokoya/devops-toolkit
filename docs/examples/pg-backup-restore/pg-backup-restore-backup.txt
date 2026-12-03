@@ -1,0 +1,9 @@
+$ python3 python/backup/pg_backup_restore.py backup --dbname appdb --output-dir /var/backups/postgres
+Backup created: /var/backups/postgres/appdb-20261202T143012.123456Z-a1b2c3d4.dump.gz
+$ echo $?
+0
+
+$ python3 python/backup/pg_backup_restore.py --dry-run restore /var/backups/postgres/appdb.dump.gz --dbname testdb
+Dry run: archive is valid; would restore /var/backups/postgres/appdb.dump.gz into testdb.
+$ echo $?
+0

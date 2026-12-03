@@ -1,0 +1,9 @@
+$ python3 python/reporting/api_report.py https://api.example.com/v1/issues -o issues.csv
+Exported 2 record(s) to issues.csv (csv).
+$ echo $?
+0
+
+$ cat issues.csv
+id,title,owner.name
+101,Replace expired certificate,Ada
+102,Review deployment window,Lin

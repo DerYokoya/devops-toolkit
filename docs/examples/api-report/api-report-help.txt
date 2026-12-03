@@ -1,0 +1,28 @@
+$ python3 python/reporting/api_report.py --help
+usage: api_report.py [-h] -o OUTPUT [--format {csv,excel}]
+                     [--token-env TOKEN_ENV] [--no-auth]
+                     [--records-key RECORDS_KEY] [--timeout TIMEOUT]
+                     [--max-pages MAX_PAGES]
+                     endpoint
+
+Fetch JSON records from a REST API, follow same-origin pagination links, and
+export a flattened CSV or Excel report.
+
+positional arguments:
+  endpoint              absolute http(s) API endpoint
+
+options:
+  -h, --help            show this help message and exit
+  -o OUTPUT, --output OUTPUT
+                        output CSV or XLSX file
+  --format {csv,excel}  output format (default: inferred from the output extension)
+  --token-env TOKEN_ENV
+                        environment variable containing a bearer token (default: API_TOKEN)
+  --no-auth             do not use a bearer token, even if API_TOKEN is set
+  --records-key RECORDS_KEY
+                        dot-separated JSON key for the record array
+  --timeout TIMEOUT     request timeout in seconds (default: 15)
+  --max-pages MAX_PAGES
+                        maximum pagination pages (1-1000; default: 100)
+$ echo $?
+0

@@ -27,8 +27,7 @@ devops-toolkit/
 ├── bash/
 │   ├── backup/
 │   │   ├── backup.sh
-│   │   ├── log-rotate.sh
-│   │   └── pg-backup-restore.sh
+│   │   └── log-rotate.sh
 │   ├── monitoring/
 │   │   ├── disk-memory-monitor.sh
 │   │   ├── failed-login-detector.sh
@@ -43,6 +42,8 @@ devops-toolkit/
 │       ├── package-update-check.sh
 │       └── provision-users.sh
 ├── python/
+│   ├── backup/
+│   │   └── pg_backup_restore.py
 │   ├── monitoring/
 │   │   ├── health_check.py
 │   │   └── ssl_expiry_check.py
@@ -54,12 +55,15 @@ devops-toolkit/
 │   ├── files/
 │   │   ├── duplicate_finder.py
 │   │   └── organize_files.py
-│   └── scaffolding/
-│       └── bootstrap_project.py
+│   ├── scaffolding/
+│   │   └── bootstrap_project.py
+│   └── launcher/                   # Terminal UI for the scripts above
+│       └── toolkit_tui.py
 ├── tests/
 │   ├── bash/
 │   └── python/
 └── docs/
+    ├── cron-examples.md
     └── examples/                   # Sample output, cron entries, screenshots
 ```
 
@@ -71,7 +75,6 @@ devops-toolkit/
 |---|---|
 | `backup/backup.sh` | Copies a project folder to a timestamped archive and keeps only the last N backups. |
 | `backup/log-rotate.sh` | Compresses and archives logs older than a set number of days and deletes the oldest ones. |
-| `backup/pg-backup-restore.sh` | Dumps a PostgreSQL database on a schedule and restores it into a test environment on demand. |
 | `monitoring/disk-memory-monitor.sh` | Checks disk and memory usage and alerts when a threshold is passed. |
 | `monitoring/failed-login-detector.sh` | Scans auth logs for repeated failed SSH attempts and lists the offending IPs. |
 | `monitoring/cron-audit.sh` | Lists scheduled jobs on a machine and flags any that failed or have not run recently. |
@@ -79,23 +82,28 @@ devops-toolkit/
 | `deployment/env-check.sh` | Verifies required tools, versions, and environment variables before a project runs. |
 | `git/stale-branch-cleaner.sh` | Finds and deletes Git branches that are merged or untouched for months. |
 | `git/pre-commit-check.sh` | Runs the linter and tests before each commit and blocks it if anything fails. |
-| `admin/package-update-check.sh` | Lists outdated system packages and flags ones with known vulnerabilities. |
+| `admin/package-update-check.sh` | Lists outdated system packages and marks security updates where the package manager exposes that information. |
 | `admin/provision-users.sh` | Creates users, sets permissions, and adds SSH keys from a single list. |
 
 ### Python
 
 | Script | What it does |
 |---|---|
+| `backup/pg_backup_restore.py` | Creates compressed PostgreSQL dumps and restores them into an existing target database. |
 | `monitoring/health_check.py` | Pings a list of URLs or ports and reports which ones are down. |
 | `monitoring/ssl_expiry_check.py` | Warns when any domain's SSL certificate is close to expiring. |
 | `reporting/log_analyzer.py` | Parses application logs and summarizes error counts, slowest endpoints, and top errors. |
-| `reporting/api_report.py` | Pulls data from an API and turns it into a CSV or formatted weekly report. |
+| `reporting/api_report.py` | Fetches paginated REST API records and exports a flattened CSV or Excel report. |
 | `data/csv_cleaner.py` | Removes duplicates, fixes formats, and flags missing values in a messy CSV. |
 | `files/duplicate_finder.py` | Hashes files in a directory and reports duplicates. |
 | `files/organize_files.py` | Sorts a messy folder into subfolders by file type or date. |
 | `scaffolding/bootstrap_project.py` | Creates a new repo with a standard folder structure, `.gitignore`, README, and test setup. |
 
 ## Getting started
+
+These commands assume you are in the repository root and are using Linux,
+macOS, or WSL 2. Windows users should follow the WSL steps below rather than
+running Bash scripts from PowerShell or Command Prompt.
 
 ```bash
 git clone https://github.com/DerYokoya/devops-toolkit.git
@@ -109,6 +117,85 @@ pip install -r requirements.txt
 # Make the Bash scripts executable
 chmod +x bash/**/*.sh
 ```
+
+### Windows 11 with WSL 2
+
+Follow these steps from the Ubuntu/WSL terminal, not PowerShell. WSL does not
+start automatically when you run a script from Windows; you must open Ubuntu
+and run the commands there.
+
+1. **Open Ubuntu and choose where the project lives.** Working under your Linux
+   home directory (`~/`) avoids the permission and timestamp issues that can
+   occur on the mounted Windows drive (`/mnt/c/...`).
+
+   For a fresh checkout:
+
+   ```bash
+   mkdir -p "$HOME/code"
+   cd "$HOME/code"
+   git clone https://github.com/DerYokoya/devops-toolkit.git
+   cd devops-toolkit
+   ```
+
+   If you already have a Windows checkout with local changes you want to keep,
+   copy that folder into WSL instead of cloning a clean copy. Replace
+   `YOUR_WINDOWS_USERNAME` and the path with the location of your checkout:
+
+   ```bash
+   mkdir -p "$HOME/code"
+   cp -a "/mnt/c/Users/YOUR_WINDOWS_USERNAME/path/to/devops-toolkit" "$HOME/code/"
+   cd "$HOME/code/devops-toolkit"
+   ```
+
+   You can run directly from `/mnt/c/...`, but the launcher will show a warning.
+   The Linux-home copy is recommended for normal use.
+
+2. **Install Python and virtual-environment support.** Refresh Ubuntu's package
+   lists before installing. This also helps prevent stale package indexes from
+   causing `404 Not Found` errors:
+
+   ```bash
+   sudo apt update
+   sudo apt install python3 python3-pip python3-venv
+   ```
+
+   If installation still reports a `404`, run `sudo apt update` again and retry.
+   If the refreshed package lists still point to missing files, check the
+   Ubuntu repository configuration rather than downloading a package from an
+   unofficial source.
+
+3. **Create and activate a virtual environment in your Linux home directory.**
+   Run these commands from the repository root:
+
+   ```bash
+   mkdir -p "$HOME/.venvs"
+   python3 -m venv "$HOME/.venvs/devops-toolkit"
+   source "$HOME/.venvs/devops-toolkit/bin/activate"
+   ```
+
+   After activation, your prompt usually shows `devops-toolkit`. Install Python
+   packages into this environment, not into Ubuntu's system Python:
+
+   ```bash
+   python -m pip install --upgrade pip
+   python -m pip install -r requirements.txt
+   ```
+
+   Use `python -m pip` rather than a bare `pip` command. The virtual environment
+   provides pip independently of whether a system-wide `pip` command is on
+   `PATH`.
+
+4. **Check the launcher, then open it.** From the repository root, the list
+   command should end with `20 of 20 scripts ready.`:
+
+   ```bash
+   python3 python/launcher/toolkit_tui.py --list
+   python3 python/launcher/toolkit_tui.py
+   ```
+
+   In the UI, select a script, enter its arguments if needed, and press `r` to
+   run it. For example, select `log_analyzer.py` and enter
+   `tests/python/fixtures/app-sample.log`.
 
 ### Executable Python scripts
 
@@ -154,9 +241,37 @@ python3 python/monitoring/health_check.py --urls urls.txt
 
 # Summarize today's application logs
 python3 python/reporting/log_analyzer.py /var/log/app.log
+
+# Export a paginated API response (set API_TOKEN when authentication is required)
+python3 python/reporting/api_report.py https://api.example.com/v1/issues -o issues.csv
+
+# Create a compressed database dump using standard PGHOST/PGUSER/PGPASSWORD settings
+python3 python/backup/pg_backup_restore.py backup --dbname appdb --output-dir /backups
 ```
 
-Every script supports `--help` and prints a usage message when run with no arguments. Check `docs/examples/` for sample output.
+Every script supports `--help`. Check `docs/examples/` for sample output.
+
+## Terminal launcher
+
+`python/launcher/toolkit_tui.py` is a terminal UI for the scripts in this repository. It lists every script in the tables above, greys out the ones that are not written yet, and runs the others for real: you see the output as it arrives and can cancel a script while it runs.
+
+```bash
+python3 python/launcher/toolkit_tui.py          # open the launcher
+python3 python/launcher/toolkit_tui.py --list   # just print which scripts are ready
+```
+
+| Key | Action |
+|---|---|
+| `r` | Run the selected script (a dry run for scripts that change things) |
+| `x` | Run for real (asks first) |
+| `c` | Cancel the running script |
+| `a` / `p` / `b` | Show all / Python / Bash scripts |
+| `q` | Quit |
+
+- **Dry run first.** For scripts that move, delete, create, or deploy things, the real run unlocks only after a dry run with the same arguments has succeeded, and it asks for confirmation.
+- **Operating system warning.** On Windows without WSL, or any system other than Linux, macOS, and WSL, a warning at the top says the scripts need WSL, Linux, or macOS. Under WSL it also warns when you start it from a Windows drive (`/mnt/c/...`).
+- **Root.** `provision-users.sh` needs root for a real run. Start the launcher with `sudo` for that, or run the script from a terminal.
+- Scripts run without a keyboard: they cannot wait for input.
 
 ## Running on a schedule
 
@@ -165,6 +280,12 @@ Most scripts are designed to run from cron. For example, to run the disk monitor
 ```cron
 */15 * * * * /path/to/devops-toolkit/bash/monitoring/disk-memory-monitor.sh
 ```
+
+For backup, cleanup, health-check, and reporting schedules, see
+[docs/cron-examples.md](docs/cron-examples.md). The cron auditor can compare
+installed jobs with cron logs, but most cron daemons log starts rather than
+exit codes; it only reports failures when the inspected log explicitly records
+a non-zero status or `FAILED` marker.
 
 ## Requirements
 
@@ -190,13 +311,18 @@ Other systems may work but have not been tested.
 | `pre-commit-check.sh` | tested | untested | |
 | `failed-login-detector.sh` | tested | untested | |
 | `disk-memory-monitor.sh` | tested | not supported | needs `free` (Linux only) |
+| `cron-audit.sh` | tested | not supported | uses GNU date and Linux cron logs |
+| `package-update-check.sh` | tested | not supported | requires apt, dnf, yum, or apk |
 | `csv_cleaner.py` | tested | untested | Python 3.12 in CI |
 | `duplicate_finder.py` | tested | untested | |
 | `organize_files.py` | tested | untested | |
 | `health_check.py` | tested | untested | |
 | `ssl_expiry_check.py` | tested | untested | |
 | `log_analyzer.py` | tested | untested | |
+| `api_report.py` | tested | untested | pagination is same-origin and capped |
+| `pg_backup_restore.py` | tested | untested | needs PostgreSQL client tools; restore target must exist |
 | `bootstrap_project.py` | tested | untested | |
+| `toolkit_tui.py` | tested | untested | needs `textual` (in `requirements.txt`) |
 
 ### If something fails
 

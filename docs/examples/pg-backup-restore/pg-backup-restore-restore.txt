@@ -1,0 +1,10 @@
+$ python3 python/backup/pg_backup_restore.py restore /var/backups/postgres/appdb.dump.gz --dbname testdb --clean
+usage: pg_backup_restore.py [-h] [--dry-run] {backup,restore} ...
+pg_backup_restore.py: error: --clean removes existing objects; pass --yes to confirm
+$ echo $?
+2
+
+$ python3 python/backup/pg_backup_restore.py restore /var/backups/postgres/appdb.dump.gz --dbname testdb --clean --yes
+Restore completed: /var/backups/postgres/appdb.dump.gz -> testdb
+$ echo $?
+0

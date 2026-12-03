@@ -1,0 +1,21 @@
+$ ./bash/monitoring/cron-audit.sh --help
+Usage: cron-audit.sh [-h|--help] [--log-file FILE] [--since-hours HOURS]
+
+Lists system and user cron jobs, matches them against cron logs, and reports
+jobs that have not run recently or have a recorded non-zero exit status.
+
+Options:
+  --log-file FILE       Cron log to inspect (default: /var/log/syslog,
+                        /var/log/cron, then the systemd journal)
+  --since-hours HOURS   Mark jobs stale if not seen within HOURS (default: 24)
+  -h, --help            Show this help and exit
+
+The standard cron daemon logs job starts, but usually not their exit codes.
+Failures are flagged when the configured log contains an explicit non-zero
+exit code/status or a FAILED marker for the command.
+
+Examples:
+  ./bash/monitoring/cron-audit.sh
+  ./bash/monitoring/cron-audit.sh --since-hours 48 --log-file /var/log/cron
+$ echo $?
+0

@@ -1,0 +1,18 @@
+$ python3 python/backup/pg_backup_restore.py --help
+usage: pg_backup_restore.py [-h] [--dry-run] {backup,restore} ...
+
+Create compressed PostgreSQL dumps and restore them on demand.
+
+positional arguments:
+  {backup,restore}
+    backup       create a compressed dump
+    restore      restore a compressed dump
+
+options:
+  -h, --help     show this help message and exit
+  --dry-run      validate and show the operation without changing data
+
+Connection settings are read from standard libpq variables such as PGHOST, PGPORT,
+PGUSER, and PGPASSWORD. A restore target database must already exist.
+$ echo $?
+0

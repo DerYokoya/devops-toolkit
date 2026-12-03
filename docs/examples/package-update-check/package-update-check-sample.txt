@@ -1,0 +1,7 @@
+$ sudo ./bash/admin/package-update-check.sh
+Package update audit (apt)
+  SECURITY openssl/oldstable-security 3.0.0 amd64 [upgradable from: 2.9.0]
+  update   curl/oldstable 8.0.0 amd64 [upgradable from: 7.9.0]
+2 package update(s) available. No packages were installed.
+$ echo $?
+0

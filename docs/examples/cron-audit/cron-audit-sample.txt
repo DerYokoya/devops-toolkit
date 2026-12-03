@@ -1,0 +1,8 @@
+$ ./bash/monitoring/cron-audit.sh --log-file /var/log/syslog
+Cron job audit (stale after 24 hour(s); log: /var/log/syslog)
+STATUS       LAST RUN           OWNER                SCHEDULE COMMAND
+RECENT       2026-10-25 03:00   root                 0 3 * * * /usr/local/sbin/db-backup
+FAILED(2)    2026-10-25 03:15   alice                */15 * * * * /home/alice/bin/report
+One or more jobs need attention.
+$ echo $?
+1

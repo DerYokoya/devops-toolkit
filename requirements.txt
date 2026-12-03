@@ -8,3 +8,6 @@ pandas>=2.0,<3
 
 # Excel export for the API report generator (#13)
 openpyxl>=3.1,<4
+
+# Terminal launcher: toolkit_tui.py
+textual>=8.2,<9
