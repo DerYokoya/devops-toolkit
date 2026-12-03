@@ -330,6 +330,13 @@ def test_title_logo_is_three_lines_of_equal_width():
     assert all(line.strip() for line in lines)
 
 
+def test_every_logo_letter_has_its_own_shape():
+    from python.launcher.app import GLYPHS
+
+    assert len(set(GLYPHS.values())) == len(GLYPHS)
+    assert {len(row) for glyph in GLYPHS.values() for row in glyph} == {5}
+
+
 def test_language_badge_does_not_highlight_its_spacing(tmp_path):
     async def scenario():
         app = make_app(tmp_path)
@@ -431,6 +438,7 @@ def test_the_real_run_unlocks_only_after_a_successful_dry_run_and_asks_first(tmp
             await select(app, pilot, "danger.sh")
             assert str(app.query_one("#run").label) == "Dry run"
             assert app.query_one("#real").disabled
+            assert "locked" in str(app.query_one("#real").label)
 
             await pilot.press("x")  # not allowed yet
             await pilot.pause()
@@ -440,6 +448,7 @@ def test_the_real_run_unlocks_only_after_a_successful_dry_run_and_asks_first(tmp
             await wait_idle(app, pilot)
             assert "PREVIEW ONLY" in output_text(app)
             assert not app.query_one("#real").disabled
+            assert str(app.query_one("#real").label) == "Run for real"
 
             await pilot.press("x")
             await pilot.pause()

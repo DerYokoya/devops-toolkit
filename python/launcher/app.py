@@ -37,29 +37,59 @@ ORANGE = "#ff8a3d"
 PYTHON_BLUE = "#5b9dff"
 BASH_GREEN = "#6fcf6f"
 DANGER = "#ff5f56"
-DIM = "#8a8f98"
+DIM = "#a0a6b0"  # secondary text; readable on the dark background
+CATEGORY = "#b9bfc9"  # category column; must stay readable on the highlighted row
+UNAVAILABLE = "#7d838d"
+WARN = "#ffcf5c"
 LANG_COLOR = {"python": PYTHON_BLUE, "bash": BASH_GREEN}
 
 SPINNER = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"
 
-# A 5x3 block font keeps the title readable in a standard terminal.
+# A 5x5 pixel font drawn with half-block characters, so each letter keeps a
+# distinct shape (D, P and S used to look alike) while the title stays 3 lines tall.
 GLYPHS = {
-    "D": ("████ ", "█   █", "████ "),
-    "E": ("█████", "████ ", "█████"),
-    "V": ("█   █", "█   █", " ███ "),
-    "O": (" ███ ", "█   █", " ███ "),
-    "P": ("████ ", "█   █", "████ "),
-    "S": (" ████", "█    ", " ████"),
-    "T": ("█████", "  █  ", "  █  "),
-    "L": ("█    ", "█    ", "█████"),
-    "K": ("█  █ ", "███  ", "█  █ "),
-    "I": ("█████", "  █  ", "█████"),
-    " ": ("     ", "     ", "     "),
+    "D": ("####.", "#...#", "#...#", "#...#", "####."),
+    "E": ("#####", "#....", "###..", "#....", "#####"),
+    "V": ("#...#", "#...#", "#...#", ".#.#.", "..#.."),
+    "O": (".###.", "#...#", "#...#", "#...#", ".###."),
+    "P": ("####.", "#...#", "####.", "#....", "#...."),
+    "S": (".####", "#....", ".###.", "....#", "####."),
+    "T": ("#####", "..#..", "..#..", "..#..", "..#.."),
+    "L": ("#....", "#....", "#....", "#....", "#####"),
+    "K": ("#...#", "#..#.", "###..", "#..#.", "#...#"),
+    "I": ("#####", "..#..", "..#..", "..#..", "#####"),
+    " ": (".....", ".....", ".....", ".....", "....."),
+}
+HALF_BLOCKS = {
+    (False, False): " ",
+    (True, False): "▀",
+    (False, True): "▄",
+    (True, True): "█",
 }
 
 
 def logo_lines(text: str = "DEVOPS TOOLKIT") -> tuple[str, str, str]:
-    return tuple(" ".join(GLYPHS[c][row] for c in text) for row in range(3))
+    """Render the title as three equal-width lines (two pixel rows per text line)."""
+
+    def line(row: int) -> str:
+        top, bottom = 2 * row, 2 * row + 1
+        letters = []
+        for char in text:
+            glyph = GLYPHS[char]
+            letters.append(
+                "".join(
+                    HALF_BLOCKS[
+                        (
+                            glyph[top][col] == "#",
+                            bottom < len(glyph) and glyph[bottom][col] == "#",
+                        )
+                    ]
+                    for col in range(5)
+                )
+            )
+        return " ".join(letters)
+
+    return line(0), line(1), line(2)
 
 
 class ConfirmScreen(ModalScreen[bool]):
@@ -115,15 +145,26 @@ class ToolkitApp(App[None]):
         width: 52; border: heavy {ORANGE}; background: #181b20; padding: 0 1;
     }}
     #scripts:focus {{ border: heavy #ffb070; }}
+    #scripts > .option-list--option-highlighted {{
+        background: #2a303b; color: #ffffff; text-style: bold;
+    }}
+    #scripts:focus > .option-list--option-highlighted {{
+        background: #3d4658; color: #ffffff; text-style: bold;
+    }}
+    #scripts > .option-list--option-hover {{ background: #232831; }}
     #right {{ width: 1fr; margin-left: 2; }}
     #detail {{
         height: auto; max-height: 16; border: tall #3a3f47; padding: 0 1;
     }}
     #args {{ margin-top: 1; border: tall #3a3f47; }}
+    #args > .input--placeholder {{ color: #9aa1ac; text-style: italic; }}
     #args:focus {{ border: tall {ORANGE}; }}
-    #cmd {{ height: auto; padding: 0 1; color: #c9ccd1; }}
+    #detail, #args {{ border-title-color: #d5d9df; border-title-style: bold; }}
+    #cmd {{ height: auto; padding: 0 1; color: #e6e8eb; }}
     #buttons {{ height: 3; margin-top: 1; }}
-    #buttons Button {{ margin-right: 2; }}
+    #buttons Button {{ margin-right: 2; min-width: 18; }}
+    #cancel {{ background: #3a3f47; color: #f0f2f5; }}
+    #buttons Button:disabled {{ text-opacity: 60%; }}
     #status {{ height: 1; padding: 0 1; margin-top: 1; }}
     TabbedContent {{ height: 1fr; margin-top: 1; }}
     #output {{ background: #0e1013; border: tall #3a3f47; }}
@@ -195,6 +236,9 @@ class ToolkitApp(App[None]):
     def on_mount(self) -> None:
         history = self.query_one("#history", DataTable)
         history.add_columns("Time", "Script", "Mode", "Result", "Seconds")
+        self.query_one("#args", Input).border_title = "Arguments (optional)"
+        self.query_one("#detail").border_title = "About this script"
+        self._set_status("Pick a script on the left, then press r to run it.", DIM)
         self._show_environment()
         self._fill_list()
         self.query_one("#scripts", OptionList).focus()
@@ -211,11 +255,11 @@ class ToolkitApp(App[None]):
         if script.available:
             text.append("● ", style=LANG_COLOR[script.lang])
             text.append(f"{script.name:<28}", style="bold")
-            text.append(script.category, style=DIM)
+            text.append(script.category, style=CATEGORY)
         else:
-            text.append("○ ", style="#555a62")
-            text.append(f"{script.name:<28}", style="#555a62")
-            text.append("not available yet", style="italic #555a62")
+            text.append("○ ", style=UNAVAILABLE)
+            text.append(f"{script.name:<28}", style=UNAVAILABLE)
+            text.append("not available yet", style=f"italic {UNAVAILABLE}")
         return Option(text, id=script.path)
 
     def _fill_list(self) -> None:
@@ -295,9 +339,9 @@ class ToolkitApp(App[None]):
         text.append("  ")
         text.append(script.lang.upper(), style=f"reverse {LANG_COLOR[script.lang]}")
         text.append("   ")
-        text.append(f"  {script.category}\n\n", style=DIM)
+        text.append(f"  {script.category}\n", style=CATEGORY)
         text.append(script.description + "\n")
-        text.append(f"\n{script.path}\n", style=DIM)
+        text.append(f"{script.path}\n", style=DIM)
         extras = script.extras
         if not script.available:
             text.append(
@@ -307,7 +351,7 @@ class ToolkitApp(App[None]):
             )
         else:
             if extras.args_hint:
-                text.append("\nArguments: ", style="bold")
+                text.append("\nArguments  ", style="bold")
                 text.append(extras.args_hint + "\n")
             if script.risk:
                 text.append(f"\n⚠  {script.risk.label}. ", style=f"bold {DANGER}")
@@ -321,7 +365,7 @@ class ToolkitApp(App[None]):
                 on_mac = self.env.system == "macos"
                 text.append(
                     f"\n{'⚠ ' if on_mac else ''}On macOS: {extras.mac_note}\n",
-                    style="bold #ffcf5c" if on_mac else DIM,
+                    style=f"bold {WARN}" if on_mac else DIM,
                 )
         info.update(text)
         self._refresh_controls()
@@ -345,6 +389,7 @@ class ToolkitApp(App[None]):
             usable and script and (script.path, self._args()) in self._dry_ok
         )
         cancel.disabled = not running
+        real.label = "Run for real (locked)" if real.disabled else "Run for real"
 
         text = Text()
         if script is None or not script.available:
@@ -352,16 +397,14 @@ class ToolkitApp(App[None]):
         elif commands is None:
             text.append("The arguments have an unbalanced quote.", style=DANGER)
         elif script.risk:
-            text.append("Dry run   ", style=DIM)
+            text.append("Dry run   ", style=f"bold {BASH_GREEN}")
             text.append(f"$ {commands[0]}\n")
-            text.append("Real run  ", style=DIM)
+            text.append("Real run  ", style=f"bold {DANGER}")
             text.append(f"$ {commands[1]}")
-            if not real.disabled:
-                pass
-            else:
+            if real.disabled:
                 text.append(
                     "\nRun the dry run first; the real run unlocks after it succeeds.",
-                    style=DIM,
+                    style=WARN,
                 )
         else:
             text.append(f"$ {commands[0]}")
@@ -468,10 +511,10 @@ class ToolkitApp(App[None]):
         elif result.cancelled:
             summary, style, outcome = (
                 f"■ Cancelled after {seconds}",
-                "#ffcf5c",
+                WARN,
                 "cancelled",
             )
-            self._say("Cancelled.", "#ffcf5c")
+            self._say("Cancelled.", WARN)
         elif result.ok:
             summary, style, outcome = (
                 f"✔ Finished, exit code 0 · {seconds}",
@@ -506,7 +549,7 @@ class ToolkitApp(App[None]):
 
     async def action_cancel(self) -> None:
         if self.runner is not None:
-            self._set_status("Cancelling…", "#ffcf5c")
+            self._set_status("Cancelling…", WARN)
             await self.runner.cancel()
 
     def action_clear_output(self) -> None:
