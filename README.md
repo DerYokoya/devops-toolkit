@@ -316,22 +316,22 @@ devops-toolkit/
 └── docs/
     ├── cron-examples.md
     ├── examples/                 # sample output for each script
-    └── screenshots/              # placeholder captures (see below)
+    └── screenshots/              # screenshots (see below)
 ```
 
 <details>
 <summary>Screenshots</summary>
 
-| Placeholder | Capture |
+| Screenshot | Capture |
 |---|---|
-| `placeholder_1.png` | Launcher list showing all scripts ready, with readable terminal text. |
-| `placeholder_2.png` | Cron audit report with recent, stale, and explicitly failed jobs from sample data. |
-| `placeholder_3.png` | Package update summary showing normal and security updates. |
-| `placeholder_4.png` | API report export completing, plus a small sanitized CSV preview. |
-| `placeholder_5.png` | PostgreSQL backup/restore dry run on a test database, connection details redacted. |
-| `placeholder_6.png` | pytest, Ruff, and ShellCheck all passing (CI or local). |
+| [toolkit-launcher.png](docs/screenshots/toolkit-launcher.png) | Launcher list showing all scripts ready, with readable terminal text. |
+| [cron-audit-report.png](docs/screenshots/cron-audit-report.png) | Cron audit report with recent, stale, and explicitly failed jobs from sample data. |
+| [package-update-summary.png](docs/screenshots/package-update-summary.png) | Package update summary showing normal and security updates. |
+| [api-report-export.png](docs/screenshots/api-report-export.png) | API report export completing, plus a small sanitized CSV preview. |
+| [postgres-backup-restore.png](docs/screenshots/postgres-backup-restore.png) | PostgreSQL backup/restore dry run on a test database, connection details redacted. |
+| [quality-checks.png](docs/screenshots/quality-checks.png) | pytest, Ruff, and ShellCheck all passing (CI or local). |
 
-Repeatable synthetic input and run instructions for placeholders 2–5 are in [docs/examples/reproduce-screenshots-2-to-5.md](docs/examples/reproduce-screenshots-2-to-5.md).
+Repeatable synthetic input and run instructions for screenshots 2–5 are in [docs/examples/reproduce-screenshots-2-to-5.md](docs/examples/reproduce-screenshots-2-to-5.md).
 
 </details>
 
