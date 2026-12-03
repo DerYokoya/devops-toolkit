@@ -320,9 +320,7 @@ devops-toolkit/
 ```
 
 <details>
-<summary>Screenshots and demo video (portfolio to-do)</summary>
-
-Screenshots are not final yet. Save real captures under `docs/screenshots/` using the placeholder names below, then update the filenames in this README.
+<summary>Screenshots</summary>
 
 | Placeholder | Capture |
 |---|---|
@@ -333,9 +331,7 @@ Screenshots are not final yet. Save real captures under `docs/screenshots/` usin
 | `placeholder_5.png` | PostgreSQL backup/restore dry run on a test database, connection details redacted. |
 | `placeholder_6.png` | pytest, Ruff, and ShellCheck all passing (CI or local). |
 
-**Guidelines:** use synthetic or public sample data, and never show API tokens, passwords, private hostnames, or database contents. Crop to the relevant terminal, keep fonts readable, and use consistent dimensions.
-
-**Optional video:** a 30–60 second walkthrough helps recruiters. Show the launcher, run one safe example such as the log analyzer, and briefly show the output and test checks. Link to the hosted video, or save it as `docs/screenshots/placeholder_demo.mp4` until you pick a final name.
+Repeatable synthetic input and run instructions for placeholders 2–5 are in [docs/examples/reproduce-screenshots-2-to-5.md](docs/examples/reproduce-screenshots-2-to-5.md).
 
 </details>
 
