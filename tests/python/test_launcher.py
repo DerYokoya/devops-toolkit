@@ -323,9 +323,36 @@ def status_text(app):
     return str(app.query_one("#status").render())
 
 
-def test_title_logo_is_two_lines_of_equal_width():
-    top, bottom = logo_lines()
-    assert len(top) == len(bottom) and top.strip()
+def test_title_logo_is_three_lines_of_equal_width():
+    lines = logo_lines()
+    assert len(lines) == 3
+    assert len({len(line) for line in lines}) == 1
+    assert all(line.strip() for line in lines)
+
+
+def test_language_badge_does_not_highlight_its_spacing(tmp_path):
+    async def scenario():
+        app = make_app(tmp_path)
+        async with app.run_test() as pilot:
+            await select(app, pilot, "hello.sh")
+            rendered = app.query_one("#info").render()
+            badge_start = rendered.plain.index("BASH")
+            assert rendered.get_style_at_offset(badge_start).reverse
+            assert not rendered.get_style_at_offset(badge_start - 1).reverse
+            assert not rendered.get_style_at_offset(badge_start + len("BASH")).reverse
+
+    asyncio.run(scenario())
+
+
+def test_risk_warning_has_clear_spacing_after_icon(tmp_path):
+    async def scenario():
+        app = make_app(tmp_path)
+        async with app.run_test() as pilot:
+            await select(app, pilot, "danger.sh")
+            rendered = app.query_one("#info").render()
+            assert "⚠  Changes things." in rendered.plain
+
+    asyncio.run(scenario())
 
 
 def test_every_script_is_listed_and_the_missing_ones_say_so(tmp_path):

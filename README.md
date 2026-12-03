@@ -64,8 +64,34 @@ devops-toolkit/
 │   └── python/
 └── docs/
     ├── cron-examples.md
-    └── examples/                   # Sample output, cron entries, screenshots
+    └── examples/                   # Sample output and cron entries
 ```
+
+## Screenshots and demo
+
+Screenshots are not included yet. When preparing this project for a portfolio,
+save real captures under `docs/screenshots/` using these placeholder filenames,
+then replace the filenames below with the final image names:
+
+| Placeholder | Capture |
+|---|---|
+| `docs/screenshots/placeholder_1.png` | Launcher list showing all scripts ready, with the terminal text readable. |
+| `docs/screenshots/placeholder_2.png` | Cron audit report with recent, stale, and explicitly failed jobs from sample data. |
+| `docs/screenshots/placeholder_3.png` | Package update summary showing normal and security updates. |
+| `docs/screenshots/placeholder_4.png` | API report export completing, plus a small sanitized CSV preview. |
+| `docs/screenshots/placeholder_5.png` | PostgreSQL backup and restore dry run; use a test database and redact connection details. |
+| `docs/screenshots/placeholder_6.png` | CI or local test results showing pytest, Ruff, and ShellCheck passing. |
+
+Use synthetic or public sample data. Never show API tokens, passwords, private
+hostnames, database contents, or other sensitive information. Crop captures to
+the relevant terminal or UI, keep font size readable, and use consistent
+dimensions.
+
+A video is optional, but a polished 30–60 second walkthrough can help recruiters
+see the tools in action. Show the launcher, run one safe example such as the log
+analyzer, and briefly show its output and test checks. Keep it focused, use
+sanitized sample data, and link to the hosted video or save it as
+`docs/screenshots/placeholder_demo.mp4` until you choose a final filename.
 
 ## Scripts
 

@@ -42,26 +42,24 @@ LANG_COLOR = {"python": PYTHON_BLUE, "bash": BASH_GREEN}
 
 SPINNER = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"
 
-# A 3x2 block font, enough for the title.
+# A 5x3 block font keeps the title readable in a standard terminal.
 GLYPHS = {
-    "D": ("█▀▄", "█▄▀"),
-    "E": ("█▀▀", "██▄"),
-    "V": ("█ █", "▀▄▀"),
-    "O": ("█▀█", "█▄█"),
-    "P": ("█▀█", "█▀▀"),
-    "S": ("█▀▀", "▄▄█"),
-    "T": ("▀█▀", " █ "),
-    "L": ("█  ", "█▄▄"),
-    "K": ("█▄▀", "█ █"),
-    "I": ("▀█▀", "▄█▄"),
-    " ": ("  ", "  "),
+    "D": ("████ ", "█   █", "████ "),
+    "E": ("█████", "████ ", "█████"),
+    "V": ("█   █", "█   █", " ███ "),
+    "O": (" ███ ", "█   █", " ███ "),
+    "P": ("████ ", "█   █", "████ "),
+    "S": (" ████", "█    ", " ████"),
+    "T": ("█████", "  █  ", "  █  "),
+    "L": ("█    ", "█    ", "█████"),
+    "K": ("█  █ ", "███  ", "█  █ "),
+    "I": ("█████", "  █  ", "█████"),
+    " ": ("     ", "     ", "     "),
 }
 
 
-def logo_lines(text: str = "DEVOPS TOOLKIT") -> tuple[str, str]:
-    top = " ".join(GLYPHS[c][0] for c in text)
-    bottom = " ".join(GLYPHS[c][1] for c in text)
-    return top, bottom
+def logo_lines(text: str = "DEVOPS TOOLKIT") -> tuple[str, str, str]:
+    return tuple(" ".join(GLYPHS[c][row] for c in text) for row in range(3))
 
 
 class ConfirmScreen(ModalScreen[bool]):
@@ -108,7 +106,7 @@ class ToolkitApp(App[None]):
 
     CSS = f"""
     Screen {{ background: #14161a; }}
-    #logo {{ height: 3; padding: 0 2; color: {ORANGE}; background: #14161a; }}
+    #logo {{ height: 4; padding: 0 1; color: {ORANGE}; background: #14161a; }}
     #banner {{ margin: 0 1; padding: 0 1; height: auto; }}
     #banner.warning {{ border: round {DANGER}; color: #ffd9d6; }}
     #banner.info {{ border: round {PYTHON_BLUE}; color: #cfe0ff; }}
@@ -171,8 +169,7 @@ class ToolkitApp(App[None]):
     # ----- layout -----------------------------------------------------------
 
     def compose(self) -> ComposeResult:
-        top, bottom = logo_lines()
-        yield Static(f"{top}\n{bottom}", id="logo")
+        yield Static("\n".join(logo_lines()), id="logo")
         yield Static(id="banner")
         with Horizontal(id="main"):
             yield OptionList(id="scripts")
@@ -261,7 +258,7 @@ class ToolkitApp(App[None]):
         for i, message in enumerate(self.env.messages):
             if i:
                 text.append("\n")
-            icon = "⚠ " if message.level == "warning" else "ℹ "
+            icon = "⚠  " if message.level == "warning" else "ℹ "
             text.append(icon, style="bold")
             text.append(message.text)
         has_warning = any(m.level == "warning" for m in self.env.messages)
@@ -295,9 +292,9 @@ class ToolkitApp(App[None]):
 
         text = Text()
         text.append(script.name, style="bold")
-        text.append(
-            f"  {script.lang.upper()} ", style=f"reverse {LANG_COLOR[script.lang]}"
-        )
+        text.append("  ")
+        text.append(script.lang.upper(), style=f"reverse {LANG_COLOR[script.lang]}")
+        text.append("   ")
         text.append(f"  {script.category}\n\n", style=DIM)
         text.append(script.description + "\n")
         text.append(f"\n{script.path}\n", style=DIM)
@@ -313,7 +310,7 @@ class ToolkitApp(App[None]):
                 text.append("\nArguments: ", style="bold")
                 text.append(extras.args_hint + "\n")
             if script.risk:
-                text.append(f"\n⚠ {script.risk.label}. ", style=f"bold {DANGER}")
+                text.append(f"\n⚠  {script.risk.label}. ", style=f"bold {DANGER}")
                 text.append(script.risk.consequence + "\n")
             if extras.needs_root:
                 text.append(
