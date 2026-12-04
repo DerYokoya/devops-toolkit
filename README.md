@@ -1,8 +1,8 @@
-![Status](https://img.shields.io/badge/status-in%20development-orange)
+![Status](https://img.shields.io/badge/status-complete-brightgreen)
 ![Shell Check](https://github.com/DerYokoya/devops-toolkit/actions/workflows/shellcheck.yml/badge.svg?branch=main)
 ![Python Check](https://github.com/DerYokoya/devops-toolkit/actions/workflows/python.yml/badge.svg?branch=main)
 
-# devops-toolkit
+# Devops Toolkit
 
 Small Bash and Python scripts that automate repetitive system, deployment, and monitoring tasks.
 
