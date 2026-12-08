@@ -1,10 +1,13 @@
 ![Status](https://img.shields.io/badge/status-complete-brightgreen)
+[![Latest Release](https://img.shields.io/github/v/release/DerYokoya/devops-toolkit?display_name=tag)](https://github.com/DerYokoya/devops-toolkit/releases/latest)
 ![Shell Check](https://github.com/DerYokoya/devops-toolkit/actions/workflows/shellcheck.yml/badge.svg?branch=main)
 ![Python Check](https://github.com/DerYokoya/devops-toolkit/actions/workflows/python.yml/badge.svg?branch=main)
 
 # Devops Toolkit
 
 Small Bash and Python scripts that automate repetitive system, deployment, and monitoring tasks.
+
+The first preview release is [v0.1.0](https://github.com/DerYokoya/devops-toolkit/releases/tag/v0.1.0). See [Releases](https://github.com/DerYokoya/devops-toolkit/releases) for source downloads and release notes.
 
 - **Bash** for quick command-line glue work.
 - **Python** for anything that needs parsing, APIs, or real error handling.
