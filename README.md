@@ -232,7 +232,8 @@ Porting these would mean writing different scripts that solve different problems
 | Script | Linux | macOS | Notes |
 |---|---|---|---|
 | `env-check.sh` | ✅ tested | needs Bash 4+ | uses `declare -A` |
-| `backup.sh`, `log-rotate.sh` | ✅ tested | ✅ CI tested | written for Bash 3.2 and BSD `find` |
+| `backup.sh` | ✅ tested | ✅ CI tested | written for Bash 3.2 and BSD `find` |
+| `log-rotate.sh` | ✅ tested | ✅ CI tested | written for Bash 3.2 and BSD `find` |
 | `pre-commit-check.sh` | ✅ tested | ✅ CI tested | |
 | `failed-login-detector.sh` | ✅ tested | ❌ Linux only | needs `/var/log/auth.log`/`secure` |
 | `disk-memory-monitor.sh` | ✅ tested | ❌ Linux only | needs `free` |

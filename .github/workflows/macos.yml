@@ -47,19 +47,24 @@ jobs:
 
       - name: Run Bash tests
         run: |
-          # Scripts that depend on Linux-only tools (apt, useradd, free,
-          # journalctl, /var/log/auth.log) cannot run on macOS.
-          skip_tests=(
+          # These tests require Linux-only tools unavailable on macOS.
+          linux_only_tests=(
             test_package_update_check.sh
             test_provision_users.sh
             test_disk_memory_monitor.sh
             test_failed_login_detector.sh
             test_cron_audit.sh
           )
+          # macOS ships Bash 3.2, but env-check.sh requires Bash 4+.
+          bash4_only_tests=(test_env_check.sh)
           for test in tests/bash/test_*.sh; do
             name="$(basename "$test")"
-            if [[ " ${skip_tests[*]} " == *" $name "* ]]; then
+            if [[ " ${linux_only_tests[*]} " == *" $name "* ]]; then
               echo "SKIP (Linux-only): $name"
+              continue
+            fi
+            if [[ " ${bash4_only_tests[*]} " == *" $name "* ]]; then
+              echo "SKIP (requires Bash 4+): $name"
               continue
             fi
             bash "$test"

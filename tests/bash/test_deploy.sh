@@ -504,7 +504,9 @@ fi
 
 tests=("$@")
 if (( ${#tests[@]} == 0 )); then
-    mapfile -t tests < <(declare -F | awk '$3 ~ /^test_/ {print $3}')
+    while IFS= read -r test_name; do
+        tests+=("$test_name")
+    done < <(declare -F | awk '$3 ~ /^test_/ {print $3}')
 fi
 
 passed=0
