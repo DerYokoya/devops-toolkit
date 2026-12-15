@@ -4,7 +4,7 @@
 ![Python Check](https://github.com/DerYokoya/devops-toolkit/actions/workflows/python.yml/badge.svg?branch=main)
 ![macOS Check](https://github.com/DerYokoya/devops-toolkit/actions/workflows/macos.yml/badge.svg?branch=main)
 
-# Devops Toolkit
+# DevOps Toolkit
 
 Small Bash and Python scripts that automate repetitive system, deployment, and monitoring tasks.
 
@@ -17,9 +17,9 @@ Each script replaces a manual, error-prone task with something repeatable, logge
 
 ## Demo video
 
-**DevOps Toolkit: A Guided Walkthrough**
+**DevOps Toolkit: A Walkthrough**
 
-
+https://github.com/user-attachments/assets/a106adb5-d504-4cd8-8fcc-d12cee1f7e1a
 
 ## Contents
 
