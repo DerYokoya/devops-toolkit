@@ -19,7 +19,7 @@ Each script replaces a manual, error-prone task with something repeatable, logge
 
 **DevOps Toolkit: A Guided Walkthrough**
 
-[Watch the demo!](docs/devops-toolkit-demo.mp4)
+
 
 ## Contents
 
