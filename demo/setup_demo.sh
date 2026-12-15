@@ -7,6 +7,13 @@ HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd -- "$HERE/.." && pwd)"
 DEMO_DIR="$ROOT/demo-data"
 
+# demo-data/ contains throwaway git repos; give them an identity without
+# requiring the user to configure git globally.
+export GIT_AUTHOR_NAME="Demo User"
+export GIT_AUTHOR_EMAIL="demo@example.com"
+export GIT_COMMITTER_NAME="Demo User"
+export GIT_COMMITTER_EMAIL="demo@example.com"
+
 rm -rf -- "$DEMO_DIR"
 mkdir -p \
     "$DEMO_DIR/messy-files/photos" \
