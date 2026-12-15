@@ -29,7 +29,7 @@ header "SCENE 1 — Intro"
 # Devops Toolkit: 20 small scripts that replace manual,
 # error-prone ops tasks (backups, monitoring, log analysis, file cleanup).
 cmd "ls"
-cmd "head -40 README.md"
+cmd "head -51 README.md"
 
 header "SCENE 2 — Terminal UI"
 # Every script is also reachable from a terminal UI.
