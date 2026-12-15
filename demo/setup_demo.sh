@@ -126,4 +126,3 @@ git checkout -q main
 cd "$ROOT"
 
 echo "Demo data ready in $DEMO_DIR"
-echo "Next: follow demo/DEMO.md scene by scene."

@@ -75,9 +75,9 @@ sleep 3
 
 say "SCENE 5 — API report"
 # "A paginated REST API flattened into a CSV report."
-( cd docs/examples/api-report/mock-api && python3 -m http.server 8901 & echo $! > /tmp/demo-api.pid )
+( cd docs/examples/api-report/mock-api && python3 -m http.server 8903 & echo $! > /tmp/demo-api.pid )
 sleep 2
-python3 python/reporting/api_report.py http://127.0.0.1:8901/v1/issues.json \
+python3 python/reporting/api_report.py http://127.0.0.1:8903/v1/issues.json \
     -o demo-data/issues.csv --no-auth
 sleep 2
 cat demo-data/issues.csv
