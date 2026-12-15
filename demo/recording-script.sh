@@ -13,9 +13,18 @@
 
 say() { printf '\n\033[1;36m=== %s ===\033[0m\n' "$1"; sleep 1; }
 
-# Usage: bash demo/recording-script.sh [--from 3]
+# Usage: bash demo/recording-script.sh [--from SCENE]
 #   --from 3  skip scenes 1-2 (record those with demo/manual-scenes.sh first)
-FROM="${1:-1}"
+#   A bare scene number is also accepted for backwards compatibility.
+FROM=1
+if [[ $# -eq 1 && "$1" =~ ^[0-9]+$ ]]; then
+    FROM="$1"
+elif [[ $# -eq 2 && "$1" == "--from" && "$2" =~ ^[0-9]+$ ]]; then
+    FROM="$2"
+elif [[ $# -ne 0 ]]; then
+    printf 'Usage: bash demo/recording-script.sh [--from SCENE]\n' >&2
+    exit 2
+fi
 
 if (( FROM <= 2 )); then
 
