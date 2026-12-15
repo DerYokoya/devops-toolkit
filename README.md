@@ -15,8 +15,15 @@ The first preview release is [v0.1.0](https://github.com/DerYokoya/devops-toolki
 
 Each script replaces a manual, error-prone task with something repeatable, logged, and safe to run on a schedule.
 
+## Demo video
+
+**DevOps Toolkit: A Guided Walkthrough**
+
+[Watch the demo!](docs/devops-toolkit-demo.mp4)
+
 ## Contents
 
+- [Demo video](#demo-video)
 - [Quick start](#quick-start)
 - [What's included](#whats-included)
 - [Usage](#usage)
