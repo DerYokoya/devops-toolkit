@@ -242,16 +242,16 @@ Porting these would mean writing different scripts that solve different problems
 | `stale-branch-cleaner.sh` | ✅ tested | ❌ Linux only | uses GNU date |
 | `package-update-check.sh` | ✅ tested | ❌ Linux only | requires apt, dnf, yum, or apk |
 | `provision-users.sh` | ✅ tested | ❌ Linux only | needs `useradd`/`getent` |
-| `csv_cleaner.py` | ✅ tested | untested | Python 3.12 in CI |
-| `duplicate_finder.py` | ✅ tested | untested | |
-| `organize_files.py` | ✅ tested | untested | |
-| `health_check.py` | ✅ tested | untested | |
-| `ssl_expiry_check.py` | ✅ tested | untested | |
-| `log_analyzer.py` | ✅ tested | untested | |
-| `api_report.py` | ✅ tested | untested | pagination is same-origin and capped |
-| `pg_backup_restore.py` | ✅ tested | untested | needs PostgreSQL client tools; restore target must exist |
-| `bootstrap_project.py` | ✅ tested | untested | |
-| `toolkit_tui.py` | ✅ tested | untested | needs `textual` (in `requirements.txt`) |
+| `csv_cleaner.py` | ✅ tested | ✅ CI tested | Python 3.12 in CI |
+| `duplicate_finder.py` | ✅ tested | ✅ CI tested | |
+| `organize_files.py` | ✅ tested | ✅ CI tested | |
+| `health_check.py` | ✅ tested | ✅ CI tested | |
+| `ssl_expiry_check.py` | ✅ tested | ✅ CI tested | |
+| `log_analyzer.py` | ✅ tested | ✅ CI tested | |
+| `api_report.py` | ✅ tested | ✅ CI tested | pagination is same-origin and capped |
+| `pg_backup_restore.py` | ✅ tested | ✅ CI tested | needs PostgreSQL client tools; restore target must exist |
+| `bootstrap_project.py` | ✅ tested | ✅ CI tested | |
+| `toolkit_tui.py` | ✅ tested | ✅ CI tested | needs `textual` (in `requirements.txt`) |
 
 ### Troubleshooting
 
