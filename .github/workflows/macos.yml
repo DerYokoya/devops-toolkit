@@ -54,6 +54,7 @@ jobs:
             test_disk_memory_monitor.sh
             test_failed_login_detector.sh
             test_cron_audit.sh
+            test_stale_branch_cleaner.sh
           )
           # macOS ships Bash 3.2, but env-check.sh requires Bash 4+.
           bash4_only_tests=(test_env_check.sh)

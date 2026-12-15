@@ -16,6 +16,16 @@ assert_contains() {
     [[ "$haystack" == *"$needle"* ]] || fail "expected output to contain: $needle"
 }
 
+set_mtime_days_ago() {
+    local days=$1 file=$2 timestamp
+    if timestamp=$(date -d "$days days ago" '+%Y%m%d%H%M.%S' 2>/dev/null); then
+        :
+    else
+        timestamp=$(date -v-"$days"d '+%Y%m%d%H%M.%S')
+    fi
+    touch -t "$timestamp" "$file"
+}
+
 help_output="$(bash "$SCRIPT" --help)" || fail "--help should succeed"
 assert_contains "$help_output" "Usage:"
 
@@ -26,9 +36,9 @@ printf 'fresh\n' > "$TEMP_DIR/logs/fresh.log"
 printf 'nested\n' > "$TEMP_DIR/logs/nested.log"
 mkdir "$TEMP_DIR/logs/nested"
 mv "$TEMP_DIR/logs/nested.log" "$TEMP_DIR/logs/nested/nested.log"
-touch -d "10 days ago" "$TEMP_DIR/logs/middle.log"
-touch -d "20 days ago" "$TEMP_DIR/logs/old.log"
-touch -d "1 day ago" "$TEMP_DIR/logs/fresh.log"
+set_mtime_days_ago 10 "$TEMP_DIR/logs/middle.log"
+set_mtime_days_ago 20 "$TEMP_DIR/logs/old.log"
+set_mtime_days_ago 1 "$TEMP_DIR/logs/fresh.log"
 
 if dry_run_output="$(cd "$TEMP_DIR" && bash "$SCRIPT" 7 14 2>&1)"; then
     :

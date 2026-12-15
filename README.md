@@ -217,7 +217,7 @@ Developed and tested on **Windows 11 + WSL 2 (Ubuntu 26.04 LTS)** with Bash 5.x 
 
 #### Why some scripts are Linux-only
 
-Five Bash scripts depend on Linux-specific tooling and are intentionally not portable to macOS:
+Six Bash scripts depend on Linux-specific tooling and are intentionally not portable to macOS:
 
 | Script | Linux dependency |
 |---|---|
@@ -226,6 +226,7 @@ Five Bash scripts depend on Linux-specific tooling and are intentionally not por
 | `disk-memory-monitor.sh` | `free` — macOS exposes memory via `vm_stat`/`top` instead |
 | `failed-login-detector.sh` | `/var/log/auth.log`/`secure` — macOS uses the unified `log` system |
 | `cron-audit.sh` | GNU `date` and Linux cron logs / `journalctl` |
+| `stale-branch-cleaner.sh` | GNU `date` |
 
 Porting these would mean writing different scripts that solve different problems, so the project keeps them Linux-only rather than maintaining parallel macOS versions. The macOS CI job skips their tests explicitly (they appear as `SKIP (Linux-only)` in the log), while still linting every file. Portability bugs in the *portable* scripts are what that job exists to catch. If macOS support becomes a real requirement for one of these, the right fix is usually making that single script platform-aware (`uname` check) rather than forking it.
 
@@ -238,6 +239,7 @@ Porting these would mean writing different scripts that solve different problems
 | `failed-login-detector.sh` | ✅ tested | ❌ Linux only | needs `/var/log/auth.log`/`secure` |
 | `disk-memory-monitor.sh` | ✅ tested | ❌ Linux only | needs `free` |
 | `cron-audit.sh` | ✅ tested | ❌ Linux only | uses GNU date and Linux cron logs |
+| `stale-branch-cleaner.sh` | ✅ tested | ❌ Linux only | uses GNU date |
 | `package-update-check.sh` | ✅ tested | ❌ Linux only | requires apt, dnf, yum, or apk |
 | `provision-users.sh` | ✅ tested | ❌ Linux only | needs `useradd`/`getent` |
 | `csv_cleaner.py` | ✅ tested | untested | Python 3.12 in CI |
