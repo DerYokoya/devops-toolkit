@@ -1,0 +1,66 @@
+name: macOS
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff pytest
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Lint with Ruff
+        run: ruff check .
+
+      - name: Check formatting with Ruff
+        run: ruff format --check .
+
+      - name: Run Python tests
+        run: |
+          # pytest exits with code 5 when no tests exist yet; treat that as a pass
+          pytest || [ $? -eq 5 ]
+
+      - name: Install ShellCheck
+        run: brew install shellcheck
+
+      - name: Run ShellCheck
+        run: |
+          find . -type f -name "*.sh" -not -path "./.git/*" -print0 \
+            | xargs -0 shellcheck --severity=style --external-sources
+
+      - name: Run Bash tests
+        run: |
+          # Scripts that depend on Linux-only tools (apt, useradd, free,
+          # journalctl, /var/log/auth.log) cannot run on macOS.
+          skip_tests=(
+            test_package_update_check.sh
+            test_provision_users.sh
+            test_disk_memory_monitor.sh
+            test_failed_login_detector.sh
+            test_cron_audit.sh
+          )
+          for test in tests/bash/test_*.sh; do
+            name="$(basename "$test")"
+            if [[ " ${skip_tests[*]} " == *" $name "* ]]; then
+              echo "SKIP (Linux-only): $name"
+              continue
+            fi
+            bash "$test"
+          done

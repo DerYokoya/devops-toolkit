@@ -2,6 +2,7 @@
 [![Latest Release](https://img.shields.io/github/v/release/DerYokoya/devops-toolkit?display_name=tag)](https://github.com/DerYokoya/devops-toolkit/releases/latest)
 ![Shell Check](https://github.com/DerYokoya/devops-toolkit/actions/workflows/shellcheck.yml/badge.svg?branch=main)
 ![Python Check](https://github.com/DerYokoya/devops-toolkit/actions/workflows/python.yml/badge.svg?branch=main)
+![macOS Check](https://github.com/DerYokoya/devops-toolkit/actions/workflows/macos.yml/badge.svg?branch=main)
 
 # Devops Toolkit
 
@@ -212,17 +213,32 @@ More schedules for backups, cleanup, health checks, and reporting are in [docs/c
 
 ## Platform support
 
-Developed and tested on **Windows 11 + WSL 2 (Ubuntu 26.04 LTS)** with Bash 5.x and Python 3.x. CI runs on GitHub Actions (`ubuntu-latest`) with ShellCheck, Ruff, and pytest. Other systems may work but are untested.
+Developed and tested on **Windows 11 + WSL 2 (Ubuntu 26.04 LTS)** with Bash 5.x and Python 3.x. CI runs on GitHub Actions (`ubuntu-latest`) with ShellCheck, Ruff, and pytest, plus a `macos-latest` job that runs the portable subset of the suite.
+
+#### Why some scripts are Linux-only
+
+Five Bash scripts depend on Linux-specific tooling and are intentionally not portable to macOS:
+
+| Script | Linux dependency |
+|---|---|
+| `package-update-check.sh` | apt, dnf, yum, or apk — macOS uses `softwareupdate`, a different feature |
+| `provision-users.sh` | `useradd`/`getent` — macOS manages users through `dscl`/`sysadminctl` |
+| `disk-memory-monitor.sh` | `free` — macOS exposes memory via `vm_stat`/`top` instead |
+| `failed-login-detector.sh` | `/var/log/auth.log`/`secure` — macOS uses the unified `log` system |
+| `cron-audit.sh` | GNU `date` and Linux cron logs / `journalctl` |
+
+Porting these would mean writing different scripts that solve different problems, so the project keeps them Linux-only rather than maintaining parallel macOS versions. The macOS CI job skips their tests explicitly (they appear as `SKIP (Linux-only)` in the log), while still linting every file. Portability bugs in the *portable* scripts are what that job exists to catch. If macOS support becomes a real requirement for one of these, the right fix is usually making that single script platform-aware (`uname` check) rather than forking it.
 
 | Script | Linux | macOS | Notes |
 |---|---|---|---|
 | `env-check.sh` | ✅ tested | needs Bash 4+ | uses `declare -A` |
-| `backup.sh`, `log-rotate.sh` | ✅ tested | untested | written for Bash 3.2 and BSD `find` |
-| `pre-commit-check.sh` | ✅ tested | untested | |
-| `failed-login-detector.sh` | ✅ tested | untested | |
-| `disk-memory-monitor.sh` | ✅ tested | ❌ not supported | needs `free` (Linux only) |
-| `cron-audit.sh` | ✅ tested | ❌ not supported | uses GNU date and Linux cron logs |
-| `package-update-check.sh` | ✅ tested | ❌ not supported | requires apt, dnf, yum, or apk |
+| `backup.sh`, `log-rotate.sh` | ✅ tested | ✅ CI tested | written for Bash 3.2 and BSD `find` |
+| `pre-commit-check.sh` | ✅ tested | ✅ CI tested | |
+| `failed-login-detector.sh` | ✅ tested | ❌ Linux only | needs `/var/log/auth.log`/`secure` |
+| `disk-memory-monitor.sh` | ✅ tested | ❌ Linux only | needs `free` |
+| `cron-audit.sh` | ✅ tested | ❌ Linux only | uses GNU date and Linux cron logs |
+| `package-update-check.sh` | ✅ tested | ❌ Linux only | requires apt, dnf, yum, or apk |
+| `provision-users.sh` | ✅ tested | ❌ Linux only | needs `useradd`/`getent` |
 | `csv_cleaner.py` | ✅ tested | untested | Python 3.12 in CI |
 | `duplicate_finder.py` | ✅ tested | untested | |
 | `organize_files.py` | ✅ tested | untested | |
@@ -298,7 +314,8 @@ devops-toolkit/
 ├── requirements.txt
 ├── .github/workflows/
 │   ├── shellcheck.yml            # ShellCheck on every push
-│   └── python.yml                # Ruff lint/format + pytest on every push
+│   ├── python.yml                # Ruff lint/format + pytest on every push
+│   └── macos.yml                 # macOS CI: portable test subset on macos-latest
 ├── bash/
 │   ├── backup/                   # backup.sh, log-rotate.sh
 │   ├── monitoring/               # disk-memory-monitor.sh, failed-login-detector.sh, cron-audit.sh
