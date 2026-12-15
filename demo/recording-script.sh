@@ -3,6 +3,7 @@
 #
 # Prerequisites (run once before recording):
 #   bash demo/setup_demo.sh
+#   chmod +x bash/*/*.sh   # fresh clones lack the execute bit
 #   # Postgres segment needs the demoapp db loaded (see demo/DEMO.md)
 #
 # Usage: run this script in a maximized terminal while recording.
@@ -148,11 +149,11 @@ sleep 3
 sleep 3
 
 # "User provisioning is dry-run by default; real runs need root."
-./bash/admin/provision-users.sh demo-data/users.txt
+./bash/admin/provision-users.sh --dry-run demo-data/users.txt
 sleep 3
 
-# "Package update check — what's outdated and what's a security fix."
-./bash/admin/package-update-check.sh
+# "Package update check . Deterministic demo output (real run needs root/apt)."
+bash docs/examples/package-update-check/run-demo.sh
 sleep 3
 
 say "SCENE 12 — PostgreSQL backup & restore"
@@ -188,4 +189,4 @@ say "SCENE 13 — Outro"
 python3 python/launcher/toolkit_tui.py --list
 sleep 3
 
-say "Done — stop recording."
+say "Done! End of the demo."
