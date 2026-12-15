@@ -154,7 +154,17 @@ ls -lh demo-data/backups/demoapp-*.dump.gz
 sleep 3
 
 # "Restore validates the archive before touching anything."
-ARCHIVE="$(ls -t demo-data/backups/demoapp-*.dump.gz | head -1)"
+ARCHIVE=""
+for candidate in demo-data/backups/demoapp-*.dump.gz; do
+    [[ -f "$candidate" ]] || continue
+    if [[ -z "$ARCHIVE" || "$candidate" -nt "$ARCHIVE" ]]; then
+        ARCHIVE="$candidate"
+    fi
+done
+if [[ -z "$ARCHIVE" ]]; then
+    echo "No demo backup archive found in demo-data/backups" >&2
+    exit 1
+fi
 python3 python/backup/pg_backup_restore.py --dry-run restore "$ARCHIVE" --dbname demoapp
 sleep 3
 
