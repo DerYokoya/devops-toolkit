@@ -26,7 +26,7 @@ cmd() {
 
 clear
 header "SCENE 1 — Intro"
-# Devops Toolkit: 20 small scripts that replace manual,
+# DevOps Toolkit: 20 small scripts that replace manual,
 # error-prone ops tasks (backups, monitoring, log analysis, file cleanup).
 cmd "ls"
 cmd "head -51 README.md"

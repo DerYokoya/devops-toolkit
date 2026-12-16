@@ -4,7 +4,7 @@
 ![Python Check](https://github.com/DerYokoya/devops-toolkit/actions/workflows/python.yml/badge.svg?branch=main)
 ![macOS Check](https://github.com/DerYokoya/devops-toolkit/actions/workflows/macos.yml/badge.svg?branch=main)
 
-# Devops Toolkit
+# DevOps Toolkit
 
 Small Bash and Python scripts that automate repetitive system, deployment, and monitoring tasks.
 
@@ -220,7 +220,7 @@ More schedules for backups, cleanup, health checks, and reporting are in [docs/c
 
 ## Platform support
 
-Developed and tested on **Windows 11 + WSL 2 (Ubuntu 26.04 LTS)** with Bash 5.x and Python 3.x. CI runs on GitHub Actions (`ubuntu-latest`) with ShellCheck, Ruff, and pytest, plus a `macos-latest` job that runs the portable subset of the suite.
+Developed and tested on **Windows 11 + WSL 2 (Ubuntu 26.04 LTS)** with Bash 5.x and Python 3.x. CI runs on GitHub Actions (`ubuntu-latest`) with ShellCheck, the Bash test suite, Ruff, and pytest (Python 3.10 and 3.12), plus a `macos-latest` job that runs the portable subset of the suite on Python 3.12.
 
 #### Why some scripts are Linux-only
 
@@ -323,8 +323,8 @@ devops-toolkit/
 ├── LICENSE
 ├── requirements.txt
 ├── .github/workflows/
-│   ├── shellcheck.yml            # ShellCheck on every push
-│   ├── python.yml                # Ruff lint/format + pytest on every push
+│   ├── shellcheck.yml            # ShellCheck + Bash tests on every push
+│   ├── python.yml                # Ruff lint/format + pytest on Python 3.10 and 3.12
 │   └── macos.yml                 # macOS CI: portable test subset on macos-latest
 ├── bash/
 │   ├── backup/                   # backup.sh, log-rotate.sh

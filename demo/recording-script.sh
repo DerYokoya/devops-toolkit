@@ -30,7 +30,7 @@ fi
 if (( FROM <= 2 )); then
 
 say "SCENE 1 — Intro"
-# "Devops Toolkit: 20 small scripts that replace manual, error-prone ops tasks."
+# "DevOps Toolkit: 20 small scripts that replace manual, error-prone ops tasks."
 ls
 sleep 2
 head -40 README.md
