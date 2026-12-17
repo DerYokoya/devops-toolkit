@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Check URLs and export the results as Prometheus metrics.
 
 Writes a textfile-collector ``.prom`` file and/or pushes to a Prometheus

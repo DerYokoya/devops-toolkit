@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Minimal mock REST API for exercising api_report.py and health_check.py.
 
 Stdlib only so it runs on a bare python:alpine image. Endpoints:
