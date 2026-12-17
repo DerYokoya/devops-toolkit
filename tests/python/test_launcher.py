@@ -25,8 +25,8 @@ from python.launcher.runner import ScriptRun
 
 def test_registry_lists_every_script_the_readme_announces():
     scripts = load_scripts(REPO_ROOT)
-    assert len(scripts) == 20
-    assert len({s.path for s in scripts}) == 20
+    assert len(scripts) == 21
+    assert len({s.path for s in scripts}) == 21
     assert all(s.description for s in scripts)
 
 

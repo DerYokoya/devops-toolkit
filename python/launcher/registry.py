@@ -132,6 +132,9 @@ EXTRAS = {
     "python/monitoring/health_check.py": Extras(
         args_hint="URL [URL ...]  or  --file urls.txt [--timeout 5]"
     ),
+    "python/monitoring/metrics_export.py": Extras(
+        args_hint="URL [URL ...] -o FILE.prom  or  --push URL [--job NAME] [--label K=V]"
+    ),
     "python/backup/pg_backup_restore.py": Extras(
         args_hint="backup --dbname NAME --output-dir DIR  or  restore ARCHIVE --dbname NAME",
         dry_flags=("--dry-run",),

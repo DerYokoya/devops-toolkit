@@ -23,6 +23,13 @@ can go in root's crontab or in `/etc/cron.d/` with an explicit user field.
 # Refresh package indexes and report updates every Monday at 06:00 (root crontab).
 0 6 * * 1 /opt/devops-toolkit/bash/admin/package-update-check.sh >>/var/log/package-updates.log 2>&1
 
+# Export URL health metrics every 5 minutes for Prometheus' textfile collector.
+# Point --output inside node_exporter's textfile_collector directory.
+*/5 * * * * /opt/devops-toolkit/.venv/bin/python /opt/devops-toolkit/python/monitoring/metrics_export.py --file /etc/devops-toolkit/urls.txt -o /var/lib/node_exporter/textfile_collector/toolkit.prom >>/var/log/metrics-export.log 2>&1
+
+# Or push the same checks to a Pushgateway instead of a .prom file.
+*/5 * * * * /opt/devops-toolkit/.venv/bin/python /opt/devops-toolkit/python/monitoring/metrics_export.py --file /etc/devops-toolkit/urls.txt --push http://localhost:9091 --job edge >>/var/log/metrics-export.log 2>&1
+
 # Export a weekly API report. The root-owned wrapper loads API_TOKEN from a
 # protected environment file; never put the token directly in this entry.
 0 7 * * 1 /usr/local/sbin/export-weekly-issues >>/var/log/api-report.log 2>&1

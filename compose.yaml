@@ -1,0 +1,43 @@
+name: devops-toolkit
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: toolkit
+      POSTGRES_PASSWORD: toolkit
+      POSTGRES_DB: toolkit_demo
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U toolkit -d toolkit_demo"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mock-api:
+    image: python:3.12-alpine
+    working_dir: /srv
+    command: ["python", "mock_api.py"]
+    volumes:
+      - ./demo/mock_api.py:/srv/mock_api.py:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

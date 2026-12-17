@@ -53,7 +53,7 @@ pip install -r requirements.txt
 # Make the Bash scripts executable
 chmod +x bash/**/*.sh
 
-# Check everything is ready (should end with "20 of 20 scripts ready.")
+# Check everything is ready (should end with "21 of 21 scripts ready.")
 python3 python/launcher/toolkit_tui.py --list
 ```
 
@@ -115,11 +115,39 @@ Use `python -m pip` rather than a bare `pip`; the virtual environment then provi
 **4. Check the launcher, then open it.**
 
 ```bash
-python3 python/launcher/toolkit_tui.py --list   # should end with "20 of 20 scripts ready."
+python3 python/launcher/toolkit_tui.py --list   # should end with "21 of 21 scripts ready."
 python3 python/launcher/toolkit_tui.py
 ```
 
 In the UI, select a script, type its arguments if needed, and press `r`. Try `log_analyzer.py` with `tests/python/fixtures/app-sample.log`.
+
+### Local test services with Docker
+
+`compose.yaml` starts a throwaway PostgreSQL database and a mock REST API so the
+backup and reporting scripts can be tried end-to-end without external services.
+Requires Docker with the Compose plugin.
+
+```bash
+docker compose up -d          # start both services
+docker compose down           # stop them (add -v to wipe the database)
+```
+
+```bash
+# Export all 12 mock records across 3 pages
+python3 python/reporting/api_report.py http://localhost:8000/items -o items.csv --no-auth
+
+# Check a healthy endpoint and one that always fails
+python3 python/monitoring/health_check.py http://localhost:8000/health http://localhost:8000/broken
+
+# Back up the demo database, then restore it
+PGHOST=localhost PGPORT=5432 PGUSER=toolkit PGPASSWORD=toolkit \
+  python3 python/backup/pg_backup_restore.py backup --dbname toolkit_demo --output-dir backups
+```
+
+The mock API (`demo/mock_api.py`, stdlib only) serves `/items` (paginated JSON),
+`/health` (200), and `/broken` (always 500). PostgreSQL exposes `toolkit_demo` on
+`localhost:5432` with the credentials above, and `docker/initdb/` seeds a
+`sample_items` table on first start.
 
 ---
 
@@ -148,6 +176,7 @@ In the UI, select a script, type its arguments if needed, and press `r`. Try `lo
 | `backup/pg_backup_restore.py` | Creates compressed PostgreSQL dumps and restores them into an existing database. |
 | `monitoring/health_check.py` | Pings a list of URLs or ports and reports which are down. |
 | `monitoring/ssl_expiry_check.py` | Warns when a domain's SSL certificate is close to expiring. |
+| `monitoring/metrics_export.py` | Checks URLs and writes the results as Prometheus metrics (textfile `.prom` or Pushgateway). |
 | `reporting/log_analyzer.py` | Summarizes error counts, slowest endpoints, and top errors from application logs. |
 | `reporting/api_report.py` | Fetches paginated REST API records and exports a flattened CSV or Excel report. |
 | `data/csv_cleaner.py` | Removes duplicates, fixes formats, and flags missing values in a messy CSV. |
@@ -165,6 +194,12 @@ In the UI, select a script, type its arguments if needed, and press `r`. Try `lo
 
 # Check whether a list of services is up
 python3 python/monitoring/health_check.py --urls urls.txt
+
+# Export the same checks as Prometheus metrics for node_exporter's textfile collector
+python3 python/monitoring/metrics_export.py --file urls.txt -o /var/lib/node_exporter/textfile_collector/toolkit.prom
+
+# Or push them to a Pushgateway instead
+python3 python/monitoring/metrics_export.py https://example.com --push http://localhost:9091 --job edge --label env=prod
 
 # Summarize application logs
 python3 python/reporting/log_analyzer.py /var/log/app.log
@@ -254,6 +289,7 @@ Porting these would mean writing different scripts that solve different problems
 | `organize_files.py` | ✅ tested | ✅ CI tested | |
 | `health_check.py` | ✅ tested | ✅ CI tested | |
 | `ssl_expiry_check.py` | ✅ tested | ✅ CI tested | |
+| `metrics_export.py` | ✅ tested | ✅ CI tested | |
 | `log_analyzer.py` | ✅ tested | ✅ CI tested | |
 | `api_report.py` | ✅ tested | ✅ CI tested | pagination is same-origin and capped |
 | `pg_backup_restore.py` | ✅ tested | ✅ CI tested | needs PostgreSQL client tools; restore target must exist |
@@ -322,6 +358,12 @@ devops-toolkit/
 ├── README.md
 ├── LICENSE
 ├── requirements.txt
+├── compose.yaml                  # local PostgreSQL + mock API for manual testing
+├── docker/
+│   └── initdb/                   # SQL run by Postgres on first start
+├── demo/
+│   ├── mock_api.py               # stdlib mock REST API used by compose.yaml
+│   └── ...                       # demo/recording scripts
 ├── .github/workflows/
 │   ├── shellcheck.yml            # ShellCheck + Bash tests on every push
 │   ├── python.yml                # Ruff lint/format + pytest on Python 3.10 and 3.12
