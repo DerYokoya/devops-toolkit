@@ -61,6 +61,8 @@ flowchart LR
 
 ## Reporting dashboard
 
+![Reporting dashboard showing sample logs, metrics, and charts](docs/screenshots/reporting-dashboard.png)
+
 Open [dashboard/index.html](dashboard/index.html) in a browser. It starts with example application logs. Choose a JSON-lines log or a CSV exported by `api_report.py` to explore your own data. Files are processed in the browser and are not uploaded.
 
 The log view shows record counts, error rate, average duration, endpoint latency and frequent errors. The CSV view shows record and column counts, a column distribution and a searchable preview. Use **Load sample** to return to the example. The dashboard works offline without installing dependencies.
