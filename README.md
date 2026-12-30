@@ -8,6 +8,10 @@
 
 Small Bash and Python scripts that automate repetitive system, deployment, and monitoring tasks.
 
+![DevOps Toolkit terminal launcher](docs/screenshots/toolkit-launcher.png)
+
+Explore the [reporting dashboard](dashboard/index.html) with built-in sample data, or open it locally to view your own reports.
+
 The first preview release is [v0.1.0](https://github.com/DerYokoya/devops-toolkit/releases/tag/v0.1.0). See [Releases](https://github.com/DerYokoya/devops-toolkit/releases) for source downloads and release notes.
 
 - **Bash** for quick command-line glue work.
@@ -24,6 +28,8 @@ https://github.com/user-attachments/assets/a106adb5-d504-4cd8-8fcc-d12cee1f7e1a
 ## Contents
 
 - [Demo video](#demo-video)
+- [Architecture](#architecture)
+- [Reporting dashboard](#reporting-dashboard)
 - [Quick start](#quick-start)
 - [What's included](#whats-included)
 - [Usage](#usage)
@@ -34,6 +40,32 @@ https://github.com/user-attachments/assets/a106adb5-d504-4cd8-8fcc-d12cee1f7e1a
 - [Design principles](#design-principles)
 - [Repository structure](#repository-structure)
 - [License](#license)
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[User or scheduler] --> L[Terminal launcher]
+    U --> C[Command line]
+    L --> B[Bash scripts]
+    L --> P[Python scripts]
+    C --> B
+    C --> P
+    B --> O[System tasks and output]
+    P --> R[Reports and exports]
+    P --> O
+    R --> D[Local reporting dashboard]
+```
+
+## Reporting dashboard
+
+Open [dashboard/index.html](dashboard/index.html) in a browser. It starts with example application logs. Choose a JSON-lines log or a CSV exported by `api_report.py` to explore your own data. Files are processed in the browser and are not uploaded.
+
+The log view shows record counts, error rate, average duration, endpoint latency and frequent errors. The CSV view shows record and column counts, a column distribution and a searchable preview. Use **Load sample** to return to the example. The dashboard works offline without installing dependencies.
+
+To run the dashboard's automated checks with Node.js 18 or newer, use `node --test tests/dashboard/dashboard.test.cjs`.
 
 ---
 

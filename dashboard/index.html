@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevOps Toolkit | Reporting dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand"><span class="mark" aria-hidden="true">&gt;_</span> DevOps Toolkit</div>
+      <span class="offline"><span class="dot"></span> Local workspace</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">REPORTING / OVERVIEW</p>
+        <h1>Reporting dashboard</h1>
+        <p class="subtitle">Explore application logs and exported API reports in one local workspace.</p>
+      </div>
+      <div class="actions">
+        <label class="button primary" for="file">Import report</label>
+        <input id="file" type="file" accept=".csv,.log,.jsonl,.ndjson,text/csv">
+        <button id="sample" class="button" type="button">Load sample</button>
+      </div>
+    </section>
+    <div class="source"><span class="source-label">DATA SOURCE</span><strong id="source">Example application logs</strong><span id="detail"></span></div>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section id="metrics" class="metrics" aria-label="Report summary"></section>
+    <section class="panels" aria-label="Report charts">
+      <article class="panel">
+        <p class="eyebrow">BREAKDOWN</p>
+        <h2 id="chart-title">Endpoint latency</h2>
+        <p id="chart-caption" class="caption"></p>
+        <div id="chart" class="bars"></div>
+      </article>
+      <article class="panel">
+        <p class="eyebrow">DETAILS</p>
+        <h2 id="rank-title">Frequent errors</h2>
+        <p id="rank-caption" class="caption"></p>
+        <div id="rank" class="rank"></div>
+      </article>
+    </section>
+    <section class="panel records">
+      <div class="table-head">
+        <div><p class="eyebrow">DATA EXPLORER</p><h2>Report records</h2></div>
+        <label class="search">Search records <input id="search" type="search" placeholder="Filter rows…"></label>
+      </div>
+      <p id="count" class="caption" aria-live="polite"></p>
+      <div class="table-scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+      <button id="more" class="button" type="button" hidden>Show more</button>
+    </section>
+    <footer>Files stay in your browser. Supports JSON-lines application logs and CSV exports up to 10 MB.</footer>
+  </main>
+</body>
+</html>
